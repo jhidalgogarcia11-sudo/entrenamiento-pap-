@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b25">
+<title>Fuerza en el gimnasio · Plan semanal</title>
+<style>
+:root{--ink:#172b25;--muted:#66756e;--bg:#f3f6f2;--card:#fff;--line:#e1e8e1;--green:#246b50;--mint:#e4f2e9;--orange:#f2a65a;--soft:#f7faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--ink);color:#fff;padding:27px 18px 25px;border-radius:0 0 25px 25px}.wrap{max-width:900px;margin:auto;padding:0 16px}
+.kicker{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#b9d8c6;font-weight:800}
+h1{font-size:clamp(27px,6vw,37px);line-height:1.1;margin:8px 0}header p{margin:8px 0 0;color:#d4e2d9;font-size:14px;line-height:1.5}
+main{padding:18px 0 40px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 16px #17332608}
+h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.day-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 2px;color:var(--ink);font-weight:800;cursor:pointer;min-height:64px}.day small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:4px}.day.active{background:var(--ink);color:#fff;border-color:var(--ink)}.day.active small{color:#d1e6d9}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}.session-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--mint);color:var(--green);font-size:11px;font-weight:900;padding:6px 10px;border-radius:30px;letter-spacing:.3px}
+.progress{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress>div{height:100%;background:var(--green);width:0%;transition:width .2s}
+.notice{background:#fff7e9;border:1px solid #f3dfbd;border-radius:14px;padding:13px;font-size:13px;line-height:1.5}
+.exercise{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:#fff}.exercise.done{border-color:#9ac8aa;background:#fbfffc}.exercise.done .ex-title{text-decoration:line-through;text-decoration-color:#8eb59a}
+.ex-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ex-title{font-size:17px;font-weight:850;margin:0 0 4px}.metrics{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.metric{background:#f1f5f1;border-radius:9px;padding:7px 9px;font-size:11px}.metric b{display:block;font-size:15px}
+.visual{background:var(--soft);border-radius:12px;margin:10px 0;padding:8px}.visual svg{width:100%;height:145px;display:block}.caption{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+.steps{padding-left:19px;margin:8px 0;color:#394941;font-size:13px;line-height:1.55}.checkrow{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.checkrow input{width:23px;height:23px;accent-color:var(--green)}.checkrow label{font-weight:750;font-size:14px;cursor:pointer}
+.secondary,.primary{font:inherit;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer}.secondary{border:1px solid var(--line);background:#fff;color:var(--ink)}.primary{border:0;background:var(--green);color:white}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.rest{text-align:center;background:#eef4ef;border-radius:15px;padding:20px}.rest .big{font-size:35px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:0 0 28px}
+@media(max-width:520px){.day-grid{gap:4px}.day{font-size:12px;min-height:59px}.day small{font-size:9px}.panel{padding:13px}.visual svg{height:130px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Plan semanal · Gimnasio comercial</div>
+<h1>Fuerza en el gimnasio</h1>
+<p>Tres sesiones de cuerpo completo, con máquinas guiadas y ejercicios sencillos. Técnica cómoda y progreso gradual.</p>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<h2>Elige el día</h2>
+<div class="day-grid" id="days" aria-label="Días de la semana"></div>
+<p class="muted" style="margin:12px 0 0">Propuesta: lunes, miércoles y viernes. Puedes cambiar los días; procura dejar al menos un día de recuperación entre sesiones.</p>
+</section>
+<section class="panel" id="sessionPanel">
+<div class="session-head"><div><span class="pill" id="sessionTag">SESIÓN A</span><h2 id="sessionTitle" style="margin:8px 0 3px">Full Body A</h2><div class="muted" id="sessionSub"></div></div><div class="muted" id="dateText"></div></div>
+<div class="progress"><div id="progressBar"></div></div><div class="muted" id="progressText">0 ejercicios completados</div>
+<div class="notice" style="margin-top:14px"><b>Calentamiento:</b> 5–8 minutos de bicicleta estática o cinta caminando a ritmo cómodo. Después, una serie muy ligera de los primeros ejercicios para practicar el recorrido. No cuenta como serie de trabajo.</div>
+<div id="exerciseList"></div>
+<div class="actions"><button class="secondary" id="resetBtn">Reiniciar marcas de este día</button><button class="primary" id="finishBtn">Terminé la sesión</button></div>
+</section>
+<section class="panel">
+<h2>Cómo empezar y progresar</h2>
+<ul class="steps">
+<li><b>Semanas 1–2:</b> hacer 1 serie de trabajo por ejercicio para familiarizarse con las máquinas y comprobar cómo responde el cuerpo.</li>
+<li><b>Después:</b> si se encuentra bien y la técnica es estable, pasar a 2 series por ejercicio. No es necesario añadir más al principio.</li>
+<li><b>Repeticiones:</b> 10–12 en la mayoría de máquinas; 8–12 en ejercicios de brazos y hombros. Terminar cada serie con sensación de que podría hacer 3–4 repeticiones más.</li>
+<li><b>Descanso:</b> 60–90 segundos entre series; hasta 2 minutos si necesita recuperar.</li>
+<li><b>Carga:</b> empezar muy ligero. Aumentar el peso solo cuando complete las repeticiones con control, sin dolor ni compensaciones.</li>
+<li><b>Respiración:</b> soltar el aire al empujar o tirar; coger aire al volver. No aguantar la respiración.</li>
+</ul>
+<div class="notice"><b>Seguridad:</b> que un monitor le enseñe a ajustar cada máquina la primera vez. Si tiene enfermedad cardiovascular, hipertensión no controlada, lesión reciente, dolor articular importante o lleva mucho tiempo inactivo, consultad con un profesional sanitario antes de empezar. Parar ante dolor, mareo, presión en el pecho o falta de aire inusual. No entrenar con dolor ni intentar máximos.</div>
+</section>
+<section class="panel">
+<h2>Consejos para usar las máquinas</h2>
+<ul class="steps">
+<li>Ajustar asiento y respaldo para que los ejes y apoyos queden cómodos; pedir ayuda si no sabe cómo hacerlo.</li>
+<li>Hacer el recorrido que pueda controlar sin forzar articulaciones.</li>
+<li>No dejar que las placas choquen: volver lentamente.</li>
+<li>Si una máquina no está disponible, no improvisar una sustitución pesada. Repetir el ejercicio equivalente que ya conoce o preguntar al monitor.</li>
+<li>Los dibujos son esquemas orientativos; la demostración inicial del monitor y tu supervisión son lo principal.</li>
+</ul>
+</section>
+<section class="panel"><h2>Días de recuperación</h2><p class="muted">Paseo cómodo, movilidad suave o descanso. No hace falta repetir la rutina. La recuperación forma parte del entrenamiento.</p></section>
+</main>
+<footer>Rutina general orientativa para un adulto principiante. Adaptar a su salud, movilidad y tolerancia.</footer>
+<script>
+const days=[{name:"Lun",full:"Lunes",s:"A"},{name:"Mar",full:"Martes"},{name:"Mié",full:"Miércoles",s:"B"},{name:"Jue",full:"Jueves"},{name:"Vie",full:"Viernes",s:"C"},{name:"Sáb",full:"Sábado"},{name:"Dom",full:"Domingo"}];
+const shapes={
+leg:`<path class="machine" d="M70 105h130M88 105V35h22v70M88 43h65M153 43v18M153 61l20 22M153 61l-7 25"/><circle class="head" cx="139" cy="33" r="9"/><path class="body" d="M139 43l-5 27 25 12 16 18M134 70l-18 25M159 82l-9 17"/>`,
+chest:`<path class="machine" d="M58 108h145M80 108V50h15v58M80 75h25M165 38v70M165 53h18M165 83h18"/><circle class="head" cx="121" cy="34" r="9"/><path class="body" d="M121 44v39M121 55l-25 9M121 55l25 9M121 83l-12 25M121 83l17 25"/>`,
+row:`<path class="machine" d="M45 110h175M70 110V85h65v25M160 35v65M160 50h20M160 80h20"/><circle class="head" cx="115" cy="34" r="9"/><path class="body" d="M115 44l-4 38 22 17M111 82l-20 22M133 99l20 0M111 60l-20 4M111 60l30 4"/>`,
+lat:`<path class="machine" d="M70 110h125M92 110V45h16v65M83 45h35M92 53h16M150 25h40M170 25v25"/><circle class="head" cx="123" cy="55" r="8"/><path class="body" d="M123 64v27M123 70l-25-30M123 70l25-30M123 91l-12 18M123 91l13 18"/>`,
+curl:`<path class="machine" d="M55 108h150M75 108V75h65v33M90 75V55h35v20M170 30v78M170 30h25"/><circle class="head" cx="112" cy="37" r="8"/><path class="body" d="M112 46v27M112 54l-14 17M112 54l18 13M112 73l-9 35M112 73l12 35"/>`,
+shoulder:`<path class="machine" d="M60 108h145M83 108V47h17v61M83 47h50M150 30v78M150 30h35"/><circle class="head" cx="119" cy="35" r="8"/><path class="body" d="M119 44v35M119 54l-22-17M119 54l22-17M119 79l-9 29M119 79l12 29"/>`,
+ham:`<path class="machine" d="M50 108h160M70 108V55h22v53M70 55h70M140 55v20h28v33"/><circle class="head" cx="116" cy="32" r="8"/><path class="body" d="M116 41v28l25 8M116 69l-18 22M141 77l21 8M162 85l7 18"/>`,
+hip:`<path class="machine" d="M55 108h155M80 108V55h20v53M80 55h70M150 55v25h25v28"/><circle class="head" cx="119" cy="31" r="8"/><path class="body" d="M119 40v31l25 8M119 71l-18 30M144 79l25 0"/>`,
+calf:`<path class="machine" d="M65 108h140M85 108V55h90v53M85 55h90M103 35v20M157 35v20"/><circle class="head" cx="130" cy="28" r="8"/><path class="body" d="M130 37v38M130 75l-12 33M130 75l12 33"/>`,
+core:`<path class="machine" d="M55 108h150M80 108V65h18v43M98 65h55"/><circle class="head" cx="125" cy="35" r="8"/><path class="body" d="M125 44l-12 31 25 8M113 75l-15 30M138 83l20 18M113 55l-15 10M113 55l20 5"/>`
+};
+function draw(k){return `<svg viewBox="0 0 260 140" role="img" aria-label="Esquema orientativo de una máquina de gimnasio"><defs><style>.machine{stroke:#8b9b91;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}.body{stroke:#246b50;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}.head{fill:#f2a65a;stroke:#9b6b35;stroke-width:2}</style></defs>${shapes[k]||shapes.leg}</svg>`}
+const plans={
+ A:{title:"Full Body A",sub:"Máquinas básicas · control del movimiento",items:[
+ ["Prensa de piernas","leg","10–12","60–90 s","Coloca la espalda apoyada y los pies separados al ancho de caderas. Desbloquea el seguro, baja la plataforma solo hasta donde la pelvis siga apoyada y empuja sin bloquear las rodillas.","No bajar demasiado ni despegar la zona lumbar. Pide al monitor que ajuste asiento y topes."],
+ ["Press de pecho en máquina","chest","10–12","60–90 s","Ajusta el asiento para que las empuñaduras queden aproximadamente a la altura del pecho. Empuja hacia delante y vuelve lentamente.","Hombros relajados y espalda apoyada. No bloquear los codos."],
+ ["Jalón al pecho en polea","lat","10–12","60–90 s","Agarra la barra algo más ancha que los hombros. Tira hacia la parte alta del pecho y vuelve despacio.","No tirar tras la nuca ni balancear el tronco."],
+ ["Curl femoral sentado","ham","10–12","60–90 s","Ajusta el respaldo y el rodillo para que quede cómodo detrás de los tobillos. Flexiona las rodillas y vuelve controlando.","No dar tirones; usar una carga ligera."],
+ ["Remo sentado en máquina","row","10–12","60–90 s","Con el pecho apoyado si la máquina lo permite, lleva los codos atrás y junta suavemente los omóplatos. Regresa despacio.","No encoger los hombros ni echar el cuerpo hacia atrás."],
+ ["Pallof press en polea (ligero)","core","8–10 por lado","45–60 s","De lado a la polea, sujeta el agarre frente al pecho. Extiende los brazos sin dejar que el tronco gire; vuelve y cambia de lado.","Carga muy baja, postura estable y respiración continua. Pide supervisión para colocarse."]
+ ]},
+ B:{title:"Full Body B",sub:"Variación de ángulos y grupos musculares",items:[
+ ["Sentadilla a cajón en multipower (opcional)","leg","8–10","90 s","Solo si el monitor enseña a colocar topes y barra. Baja hacia un banco/cajón alto y estable y vuelve a subir con control. Si no está cómodo, sustituir por prensa de piernas.","No es imprescindible: puede repetir prensa ligera. No forzar profundidad ni cargar pesado."],
+ ["Press inclinado en máquina","chest","10–12","60–90 s","Ajusta el asiento para que las empuñaduras queden a la altura de la parte alta del pecho. Empuja y vuelve lentamente.","Mantén la espalda apoyada y el recorrido cómodo."],
+ ["Remo sentado en polea o máquina","row","10–12","60–90 s","Siéntate estable, lleva el agarre hacia la zona baja de las costillas y vuelve sin redondear la espalda.","Evita balancearte; usa poco peso."],
+ ["Extensión de cadera en máquina (si existe)","hip","10–12","60–90 s","Ajusta el apoyo según las instrucciones de la máquina y extiende la cadera con recorrido corto y controlado.","Si no hay máquina o no le resulta clara, omitir y repetir puente de glúteos en colchoneta."],
+ ["Elevación lateral en máquina","shoulder","10–12","60 s","Ajusta el asiento y apoya los brazos en los soportes. Eleva hasta una altura cómoda y baja despacio.","Muy poca carga; no elevar por encima de lo cómodo ni encoger los hombros."],
+ ["Curl de bíceps en máquina","curl","10–12","60 s","Apoya la parte superior de los brazos en el soporte. Flexiona los codos y vuelve lentamente.","Mantén los brazos apoyados; evita balancear el cuerpo."]
+ ]},
+ C:{title:"Full Body C",sub:"Tercera sesión · repetir patrones con variaciones",items:[
+ ["Prensa de piernas (posición cómoda)","leg","10–12","60–90 s","Coloca los pies en una posición natural y estable. Baja la plataforma hasta un recorrido cómodo y empuja sin bloquear las rodillas.","No cambies la colocación para buscar más dificultad; prioriza comodidad y control."],
+ ["Press de pecho en máquina","chest","10–12","60–90 s","Ajusta el asiento y empuja desde la altura del pecho. Regresa lentamente hasta el punto cómodo.","Sin rebotes y sin bloquear los codos."],
+ ["Jalón al pecho con agarre neutro (si existe)","lat","10–12","60–90 s","Usa un agarre paralelo cómodo. Lleva los codos hacia abajo y vuelve de forma controlada.","No tirar tras la nuca ni inclinarse mucho hacia atrás."],
+ ["Extensión de rodilla en máquina (ligera)","ham","10–12","60–90 s","Ajusta el eje de la máquina a la altura de la rodilla. Extiende sin golpe y vuelve despacio.","Si molesta la rodilla, parar y no insistir. Consultar al monitor."],
+ ["Elevación de talones en máquina o de pie con apoyo","calf","10–12","45–60 s","Realiza una subida suave de talones y baja lentamente. Si usa máquina, que el monitor le enseñe a ajustar los apoyos.","Sin rebotes y con recorrido cómodo."],
+ ["Pallof press en polea (ligero)","core","8–10 por lado","45–60 s","Colócate de lado a la polea, lleva el agarre desde el pecho hacia delante y evita que el tronco rote.","Carga baja y control. Si no sabe ajustar la polea, pedir ayuda."]
+ ]}
+};
+let selected=0;
+const dayRoot=document.getElementById("days");
+days.forEach((d,i)=>{let b=document.createElement("button");b.className="day";b.id="day"+i;b.innerHTML=`${d.name}<small>${d.s?"Sesión "+d.s:"Descanso"}</small>`;b.onclick=()=>selectDay(i);dayRoot.appendChild(b)});
+function storageKey(i){return "gym-fuerza-"+new Date().toISOString().slice(0,10)+"-"+i}
+function selectDay(i){selected=i;days.forEach((d,j)=>document.getElementById("day"+j).classList.toggle("active",j===i));document.getElementById("dateText").textContent=days[i].full;
+if(!days[i].s){document.getElementById("sessionTag").textContent="RECUPERACIÓN";document.getElementById("sessionTitle").textContent="Día de descanso";document.getElementById("sessionSub").textContent="Recuperar también es entrenar";document.getElementById("exerciseList").innerHTML='<div class="rest"><div class="big">🌿</div><h3>Hoy toca recuperar</h3><p class="muted">Paseo tranquilo o movilidad suave si apetece. La siguiente sesión de fuerza está en el próximo día marcado.</p></div>';document.getElementById("progressBar").style.width="0%";document.getElementById("progressText").textContent="Día sin sesión de fuerza";document.querySelector(".actions").style.display="none";return}
+document.querySelector(".actions").style.display="flex";let p=plans[days[i].s];document.getElementById("sessionTag").textContent="SESIÓN "+days[i].s;document.getElementById("sessionTitle").textContent=p.title;document.getElementById("sessionSub").textContent=p.sub;render(p.items);updateProgress()}
+function render(items){let done=JSON.parse(localStorage.getItem(storageKey(selected))||"[]");document.getElementById("exerciseList").innerHTML=items.map((e,n)=>`<article class="exercise ${done.includes(n)?"done":""}" id="ex${n}"><div class="ex-top"><div><h3 class="ex-title">${n+1}. ${e[0]}</h3><div class="muted">${e[5]}</div></div><span class="pill">MÁQUINA</span></div><div class="metrics"><div class="metric"><b>1–2</b>series*</div><div class="metric"><b>${e[2]}</b>repeticiones</div><div class="metric"><b>${e[3]}</b>descanso</div></div><div class="visual">${draw(e[1])}<div class="caption">Esquema orientativo · pide que te enseñen el ajuste de la máquina</div></div><div class="muted"><b>Cómo hacerlo:</b> ${e[4]}</div><div class="checkrow"><input type="checkbox" id="c${n}" ${done.includes(n)?"checked":""} onchange="mark(${n},this.checked)"><label for="c${n}">Ejercicio completado</label></div></article>`).join("")+'<p class="muted">*Empieza con 1 serie de trabajo. Pasa a 2 cuando se encuentre cómodo y mantenga una técnica estable.</p>'}
+function mark(n,on){let a=JSON.parse(localStorage.getItem(storageKey(selected))||"[]");a=on?[...new Set([...a,n])]:a.filter(x=>x!==n);localStorage.setItem(storageKey(selected),JSON.stringify(a));document.getElementById("ex"+n).classList.toggle("done",on);updateProgress()}
+function updateProgress(){let p=plans[days[selected].s];if(!p)return;let a=JSON.parse(localStorage.getItem(storageKey(selected))||"[]");let pc=Math.round(a.length/p.items.length*100);document.getElementById("progressBar").style.width=pc+"%";document.getElementById("progressText").textContent=`${a.length} de ${p.items.length} ejercicios completados · ${pc}%`}
+document.getElementById("resetBtn").onclick=()=>{localStorage.removeItem(storageKey(selected));selectDay(selected)};
+document.getElementById("finishBtn").onclick=()=>{let p=plans[days[selected].s],a=JSON.parse(localStorage.getItem(storageKey(selected))||"[]");alert(a.length===p.items.length?"¡Sesión completada! Buen trabajo. Recuperad y anotad cómo se ha encontrado.":`Hay ${a.length} de ${p.items.length} ejercicios marcados. Puede terminar la sesión sin forzar ni completar todo si está cansado o incómodo.`)};
+selectDay(0);
+</script>
+</body></html>
